@@ -1,0 +1,30 @@
+version: "candidate-0.1.0"
+agent:
+  max_steps: 5
+  max_tool_calls: 8
+  max_repeated_tool_calls: 2
+  max_duration_seconds: 45
+  max_parallel_requests_per_conversation: 1
+retrieval:
+  backend: pgvector
+  embedding_model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+  embedding_dimensions: 384
+  top_k: 5
+  min_similarity: 0.30
+  max_context_chunks: 8
+context:
+  max_history_messages: 8
+  max_memory_facts: 4
+  max_context_tokens: 6000
+llm:
+  provider: env
+  model: env:LLM_MODEL
+  temperature: 0
+  max_input_tokens: 10000
+  max_output_tokens: 500
+  timeout_seconds: 30
+  max_retries: 1
+budget:
+  max_llm_calls_per_request: 4
+  max_tool_calls_per_request: 8
+  max_total_seconds: 45

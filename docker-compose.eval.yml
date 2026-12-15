@@ -1,0 +1,108 @@
+name: nimbusdesk-hw3-eval
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg16-trixie
+    environment:
+      POSTGRES_DB: nimbus_eval
+      POSTGRES_USER: nimbus_eval
+      POSTGRES_PASSWORD: eval-only-password
+    ports:
+      - "127.0.0.1:15543:5432"
+    volumes:
+      - eval_pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nimbus_eval -d nimbus_eval"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  domain-api:
+    build: .
+    command: ["uvicorn", "domain_api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      DATABASE_URL: postgresql://nimbus_eval:eval-only-password@db:5432/nimbus_eval
+      ALICE_TOKEN: dev-alice
+      ANTON_TOKEN: dev-anton
+      OLGA_TOKEN: dev-olga
+      BORIS_TOKEN: dev-boris
+    volumes:
+      - ./data:/workspace/data:ro
+    ports:
+      - "127.0.0.1:18110:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health/ready"]
+      interval: 10s
+      timeout: 4s
+      retries: 10
+    restart: unless-stopped
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports:
+      - "127.0.0.1:18686:16686"
+      - "127.0.0.1:14318:4318"
+    restart: unless-stopped
+
+  agent-api:
+    build: .
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      DATABASE_URL: postgresql://nimbus_eval:eval-only-password@db:5432/nimbus_eval
+      DOMAIN_API_URL: http://domain-api-fault-proxy:8000
+      LLM_PROVIDER: openai_compatible
+      LLM_BASE_URL: http://172.17.0.1:11434/v1
+      LLM_API_KEY: ollama-local
+      LLM_MODEL: qwen2.5:3b-instruct
+      LLM_TIMEOUT_SECONDS: "120"
+      AGENT_CONFIG: baseline
+      RAG_EMBEDDING_MODEL: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+      FASTEMBED_CACHE_PATH: /var/cache/fastembed
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+      OTEL_SERVICE_NAME: nimbusdesk-eval-agent
+    volumes:
+      - ./data:/workspace/data:ro
+      - eval_fastembed_cache:/var/cache/fastembed
+    ports:
+      - "127.0.0.1:18100:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      domain-api:
+        condition: service_healthy
+      jaeger:
+        condition: service_started
+      domain-api-fault-proxy:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health/live"]
+      interval: 10s
+      timeout: 4s
+      retries: 10
+    restart: unless-stopped
+
+  domain-api-fault-proxy:
+    build: .
+    command: ["python", "scripts/eval_fault_proxy.py"]
+    environment:
+      UPSTREAM_URL: http://domain-api:8000
+      PORT: "8000"
+    ports:
+      - "127.0.0.1:18120:8000"
+    depends_on:
+      domain-api:
+        condition: service_healthy
+
+volumes:
+  eval_pgdata:
+    name: nimbusdesk-hw3-eval-pgdata
+  eval_fastembed_cache:
+    external: true
+    name: nimbusdesk-hw3_fastembed_cache

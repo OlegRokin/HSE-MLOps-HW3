@@ -1,0 +1,9 @@
+# Never bake local secrets into a Docker image.
+.env
+.git
+.venv
+__pycache__
+.pytest_cache
+.ruff_cache
+reports
+*.pyc

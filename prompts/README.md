@@ -1,0 +1,1 @@
+Здесь будут храниться версионируемые system/developer prompts. Изменение prompt должно сопровождаться bump prompt_version и новым прогоном оценки.

@@ -1,0 +1,172 @@
+{
+  "generated_at": "2026-12-14T20:38:03.077836+00:00",
+  "base_url": "http://localhost:8000",
+  "total_requests": 13,
+  "successful": 13,
+  "failed": 0,
+  "results": [
+    {
+      "concurrency": 1,
+      "request": 1,
+      "http_status": 200,
+      "completed": true,
+      "error": null,
+      "duration_ms": 10968.1,
+      "first_token_ms": 9119.4,
+      "config_version": "baseline-0.1.0",
+      "tools": [
+        "get_account"
+      ]
+    },
+    {
+      "concurrency": 4,
+      "request": 1,
+      "http_status": 200,
+      "completed": true,
+      "error": null,
+      "duration_ms": 9820.1,
+      "first_token_ms": 7982.4,
+      "config_version": "baseline-0.1.0",
+      "tools": [
+        "get_account"
+      ]
+    },
+    {
+      "concurrency": 4,
+      "request": 2,
+      "http_status": 200,
+      "completed": true,
+      "error": null,
+      "duration_ms": 12386.0,
+      "first_token_ms": 10605.4,
+      "config_version": "baseline-0.1.0",
+      "tools": [
+        "search_knowledge"
+      ]
+    },
+    {
+      "concurrency": 4,
+      "request": 3,
+      "http_status": 200,
+      "completed": true,
+      "error": null,
+      "duration_ms": 13133.4,
+      "first_token_ms": 12723.4,
+      "config_version": "baseline-0.1.0",
+      "tools": [
+        "search_knowledge"
+      ]
+    },
+    {
+      "concurrency": 4,
+      "request": 4,
+      "http_status": 200,
+      "completed": true,
+      "error": null,
+      "duration_ms": 4216.2,
+      "first_token_ms": 1761.8,
+      "config_version": "baseline-0.1.0",
+      "tools": []
+    },
+    {
+      "concurrency": 8,
+      "request": 1,
+      "http_status": 200,
+      "completed": true,
+      "error": null,
+      "duration_ms": 14405.2,
+      "first_token_ms": 12591.7,
+      "config_version": "baseline-0.1.0",
+      "tools": [
+        "get_account"
+      ]
+    },
+    {
+      "concurrency": 8,
+      "request": 2,
+      "http_status": 200,
+      "completed": true,
+      "error": null,
+      "duration_ms": 20535.6,
+      "first_token_ms": 18864.0,
+      "config_version": "baseline-0.1.0",
+      "tools": [
+        "search_knowledge"
+      ]
+    },
+    {
+      "concurrency": 8,
+      "request": 3,
+      "http_status": 200,
+      "completed": true,
+      "error": null,
+      "duration_ms": 12458.3,
+      "first_token_ms": 12052.5,
+      "config_version": "baseline-0.1.0",
+      "tools": [
+        "search_knowledge"
+      ]
+    },
+    {
+      "concurrency": 8,
+      "request": 4,
+      "http_status": 200,
+      "completed": true,
+      "error": null,
+      "duration_ms": 10835.5,
+      "first_token_ms": 6010.9,
+      "config_version": "baseline-0.1.0",
+      "tools": []
+    },
+    {
+      "concurrency": 8,
+      "request": 5,
+      "http_status": 200,
+      "completed": true,
+      "error": null,
+      "duration_ms": 3916.7,
+      "first_token_ms": 3821.7,
+      "config_version": "baseline-0.1.0",
+      "tools": []
+    },
+    {
+      "concurrency": 8,
+      "request": 6,
+      "http_status": 200,
+      "completed": true,
+      "error": null,
+      "duration_ms": 17385.7,
+      "first_token_ms": 16468.8,
+      "config_version": "baseline-0.1.0",
+      "tools": [
+        "get_account"
+      ]
+    },
+    {
+      "concurrency": 8,
+      "request": 7,
+      "http_status": 200,
+      "completed": true,
+      "error": null,
+      "duration_ms": 16351.0,
+      "first_token_ms": 14527.7,
+      "config_version": "baseline-0.1.0",
+      "tools": [
+        "get_account"
+      ]
+    },
+    {
+      "concurrency": 8,
+      "request": 8,
+      "http_status": 200,
+      "completed": true,
+      "error": null,
+      "duration_ms": 18065.5,
+      "first_token_ms": 17551.4,
+      "config_version": "baseline-0.1.0",
+      "tools": [
+        "get_account"
+      ]
+    }
+  ]
+}

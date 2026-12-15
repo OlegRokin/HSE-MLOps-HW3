@@ -1,0 +1,61 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+*.log
+.DS_Store
+reports/traces/private/
+reports/eval/raw_private/
+
+# Local environment files and secrets
+.env.*
+!.env.example
+
+# Local backups
+*.bak
+*.dump
+reports/release/db-backups/
+
+# Local databases
+*.sqlite
+*.sqlite3
+
+# Temporary source backups
+/.eval-reliability-backup-*/
+/.proposal-lifecycle-backup-*/
+/app/*.before-*
+/app/*.pre-*
+/reports/*.backup-*
+/scripts/*.before-*
+/docker-compose*.save
+
+# Historical implementation notes and patch instructions
+/AGENT_STAGE.md
+/RAG_STAGE.md
+/MOCK_ROUTING_PATCH.md
+
+# One-time source patch scripts
+/apply_*.py
+
+# Duplicate scripts maintained under scripts/
+/eval_fault_proxy.py
+/evaluate_official.py
+
+# Unused experimental model recipe
+/Modelfile.qwen3
+
+# Duplicate or obsolete root-level scripts
+
+# Generated evaluation log
+/reports/eval/official-full-run.log
+
+# Keep only the evaluation reports referenced by FINAL_REPORT.md
+/reports/eval/official-eval-*
+!/reports/eval/official-eval-20261215T015030.json
+!/reports/eval/official-eval-20261215T015030.md
+
+/reports/eval/agent-eval-*
+!/reports/eval/agent-eval-20261214T202636Z.json
+!/reports/eval/agent-eval-20261214T202636Z.md
