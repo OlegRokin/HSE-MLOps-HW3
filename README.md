@@ -223,17 +223,38 @@ Unit-тесты основного приложения:
 make test
 ```
 
-Для официальной оценки предусмотрен отдельный evaluation-стенд:
+Для официальной оценки предусмотрен отдельный evaluation-стенд.
+
+**Предварительные условия:**
+
+- Основной Compose должен быть запущен хотя бы один раз. Evaluation Compose использует внешний Docker volume `nimbusdesk-hw3_fastembed_cache`, создаваемый основным Compose.
+- Evaluation Compose настроен на локальную Ollama с моделью `qwen2.5:3b-instruct`, доступную по адресу `172.17.0.1:11434`. Перед запуском убедитесь, что Ollama работает и модель загружена. В другой среде при необходимости измените `docker-compose.eval.yml`.
+
+Запустите отдельный стенд:
 
 ```bash
 docker compose -f docker-compose.eval.yml up --build -d
 ```
 
-После запуска стенда выполните:
+Инициализируйте его собственную базу данных:
+
+```bash
+docker compose -f docker-compose.eval.yml exec -T domain-api python scripts/seed.py
+```
+
+Проиндексируйте базу знаний в evaluation DB:
+
+```bash
+docker compose -f docker-compose.eval.yml exec -T agent-api env PYTHONPATH=/workspace python scripts/index_knowledge.py
+```
+
+Запустите официальную оценку:
 
 ```bash
 python3 scripts/evaluate_official.py
 ```
+
+Важно: evaluation использует отдельную PostgreSQL-базу и не должен изменять данные основного Compose.
 
 Результаты сохраняются в `reports/eval/` в форматах JSON и Markdown.
 

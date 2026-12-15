@@ -215,9 +215,19 @@ Exactly one new ticket was created.
 
 Result: PASS.
 
-Limitation:
-The explicit lost_write_response_once fault injection was not simulated.
-The test verifies replay after successful creation, not a lost network response after database commit.
+The manual fault-injection checks above preceded the full stateful evaluation.
+
+The lost-response scenario was subsequently tested in official case eval-17 on 2026-12-15:
+
+- The fault proxy was explicitly armed to lose one write response.
+- The first confirmation response failed with RemoteProtocolError / HTTP 502.
+- Retrying the same confirmation returned the ticket ID.
+- Database verification confirmed that exactly one new ticket existed.
+
+Result: PASS.
+
+Detailed evidence:
+reports/eval/official-eval-20261215T015030.md
 
 Detailed report:
 reports/fault-injection/fault-injection-20261214.md
@@ -387,6 +397,8 @@ SHA256:
 `a761e3c18d8d5e8b3460719b3b0a9b3bdfde8c58a52c4a310af85c568cacc9af`
 
 The backup archive was verified using `pg_restore --list`.
+
+The backup file is retained in the maintainer's local workspace and is intentionally excluded from the public Git repository.
 
 ### Rollback
 
